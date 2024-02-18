@@ -157,6 +157,12 @@
 #define A_OTOFAIL   142 /* Others teleport (from) fail message */
 #define A_ATOFAIL   143 /* Teleport (from) fail action */
 #define A_LASTIP    144 /* Last IP logged in from */
+#define A_TSUCC     245 /* Teleport (to) success message */
+#define A_OTSUCC    246 /* Others teleport (to) success message */
+#define A_ATSUCC    247 /* Teleport success action */
+#define A_TOSUCC    248 /* Teleport (from) success message */
+#define A_OTOSUCC   249 /* Others teleport (from) success message */
+#define A_ATOSUCC   251 /* Teleport (from) success action */
 
 // Optional WoD Realm descriptions.
 //
@@ -225,13 +231,10 @@
 #define A_NAMEFORMAT 243
 #define A_DESCFORMAT 244
 
-// 245 - 249 unused
-
 #ifdef REALITY_LVLS
 #define A_RLEVEL      250
 #endif
 
-// 251 unused
 #define A_VLIST     252
 #define A_LIST      253
 #define A_STRUCT    254
