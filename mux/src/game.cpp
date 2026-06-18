@@ -793,14 +793,30 @@ void notify_check(dbref target, dbref sender, const mux_string &msg, int key)
         {
             msgFinal->import(Moniker(target));
             msgFinal->append_TextPlain(T("> "), 2);
-            //if (msg.search(T("\r"))) {
-            //    msgFinal->append_TextPlain(T("\n"), 1);
-            //}
-            
-            msgFinal->append(replace_string(T("\n"), tprintf(T("\n%s> "), Moniker(target)), msg.export_TextConverted(Ansi(Owner(target)), NoBleed(Owner(target)), Color256(Owner(target)), Html(Owner(target)))));
 
-            //msgFinal->append(*msg_ns);
+            UTF8* msg_ns_utf = alloc_lbuf("shit goin crazy in here");
+            msg_ns->export_TextColor(msg_ns_utf);
+
+            // we've got you now you little bitch
+            mux_string* killMe = new mux_string;
+            killMe->import(T("\n"));
+            killMe->append(Moniker(target));
+            killMe->append(T("> "));
+            UTF8* killMeAgain = alloc_lbuf("seriously, kill me");
+            killMe->export_TextColor(killMeAgain);
+            UTF8* replaced = replace_string(
+                T("\n"),
+                killMeAgain,
+                msg_ns_utf
+            );
+
+            msgFinal->append(replaced);
             raw_notify(Owner(target), *msgFinal);
+
+            free_lbuf(msg_ns_utf);
+            delete killMe;
+            free_lbuf(killMeAgain);
+            free_lbuf(replaced);
         }
 
         // Check for @Listen match if it will be useful.
