@@ -1,12 +1,11 @@
-Welcome to TinyMUX
-------------------------------------------------------------------------------
-  "connect <name> <password>" connects you to an existing character.
-  "connect guest" connects you to a guest account if one is prepared.
-  "create <name> <password>" creates a new character.
+┌───────────┬──────────────────┐                    ┌───────────────────────┐
+│ Everdream │ TinyMUX 2.13.0.5 │                    │ A haze between worlds │
+├───────────┴──────────────────┴────────────────────┴───────────────────────┤
+  The Everdream is an 18+ community of writers. Minors are not permitted.
+  
+  In order to log in to one of your existing characters, write:
+    connect "Jade Newfolk" p@ssw0rd
 
-  "WHO" tells you who is logged in to the game (case sensitive).
-  "QUIT" exits the game and saves your character.
-
-  Once logged on, "help" gives help on specific commands, functions, and
-  special topics.  Other 'help' commands include "+help" and "news".
-------------------------------------------------------------------------------
+  If you need to create a new character, write:
+    create "Jade Newfolk" p@ssw0rd
+└───────────────────────────────────────────────────────────────────────────┘
